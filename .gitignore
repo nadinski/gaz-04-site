@@ -1,0 +1,6 @@
+public/api/config.php
+public/data/*.csv
+public/data/*.json
+__pycache__/
+.DS_Store
+Thumbs.db

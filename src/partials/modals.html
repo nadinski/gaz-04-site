@@ -1,0 +1,16 @@
+<dialog class="modal" id="modal-lead" aria-labelledby="modal-lead-t">
+  <button class="modal__x" type="button" data-close aria-label="Закрыть"><!--@icon name="close"--></button>
+  <p class="eyebrow">Перезвоним в рабочее время</p>
+  <h2 class="modal__t" id="modal-lead-t">Оставьте заявку</h2>
+  <p class="muted">Или позвоните: <a href="{{site.phone_href}}">{{site.phone}}</a></p>
+  <!--@lead-form id="modal" name="Всплывающее окно" btn="Отправить заявку"-->
+</dialog>
+
+<dialog class="modal modal--max" id="modal-max" aria-labelledby="modal-max-t">
+  <button class="modal__x" type="button" data-close aria-label="Закрыть"><!--@icon name="close"--></button>
+  <h2 class="modal__t" id="modal-max-t">Напишите нам в МАКС</h2>
+  <p class="muted">Наведите камеру телефона на QR-код или откройте ссылку.</p>
+  <img class="modal__qr" src="/assets/img/max-qr.webp" width="278" height="281" alt="QR-код для чата ГАЗ-04 в МАКС" loading="lazy">
+  <p class="muted small">Номер в МАКС: {{site.max_phone}}</p>
+  <a class="btn btn--max btn--block" href="{{site.max_url}}" target="_blank" rel="noopener noreferrer"><!--@icon name="max"--><span>Открыть чат</span></a>
+</dialog>

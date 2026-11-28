@@ -1,0 +1,39 @@
+<header class="hdr" id="top">
+  <div class="hdr__top">
+    <div class="wrap hdr__top-in">
+      <span class="hdr__hours"><!--@icon name="clock"-->{{site.hours}}</span>
+      <a class="hdr__rating" href="https://yandex.ru/maps/org/gaz_04/6988710490/reviews/" target="_blank" rel="noopener noreferrer" aria-label="Рейтинг 5 из 5 на Яндекс Картах">
+        <span class="stars"><!--@icon name="star"--><!--@icon name="star"--><!--@icon name="star"--><!--@icon name="star"--><!--@icon name="star"--></span>5,0 на Яндекс Картах
+      </a>
+      <span class="hdr__top-sp"></span>
+      <a href="{{site.phone2_href}}">{{site.phone2}}</a>
+      <a href="{{site.phone3_href}}">{{site.phone3}}</a>
+      <a href="mailto:{{site.email}}"><!--@icon name="mail"-->{{site.email}}</a>
+    </div>
+  </div>
+  <div class="hdr__bar">
+    <div class="wrap hdr__bar-in">
+      <a class="hdr__logo" href="/" aria-label="ГАЗ-04 — на главную"><!--@logo--></a>
+      <nav class="nav" id="nav" aria-label="Основное меню">
+        <a href="/gazifikacziya-po-subsidii/"{{nav_subsidy}}>Субсидии</a>
+        <a href="/gazifikacziya-chastnogo-doma/"{{nav_house}}>Частным лицам</a>
+        <a href="/gazifikacziya-promyshlennyh-obektov/"{{nav_business}}>Для бизнеса</a>
+        <a href="/#nashyproekty">Проекты</a>
+        <a href="/dokumenty/"{{nav_docs}}>Документы</a>
+        <a href="/#kontakty">Контакты</a>
+        <div class="nav__mob">
+          <a class="nav__phone" href="{{site.phone_href}}">{{site.phone}}</a>
+          <a href="{{site.phone2_href}}">{{site.phone2}}</a>
+          <a href="{{site.phone3_href}}">{{site.phone3}}</a>
+          <a href="mailto:{{site.email}}">{{site.email}}</a>
+          <span class="muted">{{site.hours}}</span>
+        </div>
+      </nav>
+      <div class="hdr__cta">
+        <a class="hdr__phone" href="{{site.phone_href}}"><!--@icon name="phone"--><span>{{site.phone}}</span></a>
+        <a class="btn btn--max btn--sm" href="{{site.max_url}}" target="_blank" rel="noopener noreferrer" data-max><!--@icon name="max"--><span>МАКС</span></a>
+        <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Меню"><!--@icon name="menu"--></button>
+      </div>
+    </div>
+  </div>
+</header>

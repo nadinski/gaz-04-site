@@ -1,0 +1,51 @@
+# ГАЗ-04 — настройки Apache (большинство российских хостингов: Timeweb, Beget, REG.RU, Sprinthost)
+
+Options -Indexes
+DirectoryIndex index.html index.php
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS и без www
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^ https://gaz-04.ru%{REQUEST_URI} [L,R=301]
+
+  # Старые адреса WordPress → новые
+  RewriteRule ^wp-admin(/.*)?$ / [L,R=301]
+  RewriteRule ^wp-login\.php$ / [L,R=301]
+  RewriteRule ^page/\d+/?$ /#nashyproekty [L,R=301,NE]
+  RewriteRule ^gazifikacziya-po-subsidii-v-sankt-peterburge-i-leningradskoj-oblasti/?$ /gazifikacziya-po-subsidii/ [L,R=301]
+  RewriteRule ^gazifikacziya-chastnogo-doma-v-sankt-peterburge-i-leningradskoj-oblasti/?$ /gazifikacziya-chastnogo-doma/ [L,R=301]
+  RewriteRule ^gazifikacziya-promyshlennyh-obektov-v-sankt-peterburge-i-leningradskoj-oblasti/?$ /gazifikacziya-promyshlennyh-obektov/ [L,R=301]
+  RewriteRule ^wp-content/uploads/2025/07/(.+\.pdf)$ /assets/docs/$1 [L,R=301]
+
+  # Закрыть служебное
+  RewriteRule ^(data|src)(/|$) - [F,L]
+  RewriteRule ^api/config(\.example)?\.php$ - [F,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\.(woff2|webp|jpg|png|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/json text/xml
+</IfModule>
+
+AddType font/woff2 .woff2
+AddType image/webp .webp

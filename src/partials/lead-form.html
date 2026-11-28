@@ -1,0 +1,15 @@
+<form class="lead" action="/api/lead.php" method="post" data-lead novalidate>
+  <input type="hidden" name="form_id" value="{{id}}">
+  <input type="hidden" name="form_name" value="{{name}}">
+  <input type="hidden" name="ts" value="">
+  <div class="hp" aria-hidden="true"><label>Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="lead__row">
+    <label class="fld"><span class="fld__lbl">Ваше имя</span>
+      <input type="text" name="name" autocomplete="name" maxlength="80" required placeholder="Как к вам обращаться"></label>
+    <label class="fld"><span class="fld__lbl">Телефон</span>
+      <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required placeholder="+7 (___) ___-__-__"></label>
+  </div>
+  <!--@consent-->
+  <button class="btn btn--primary btn--block" type="submit">{{btn}}</button>
+  <p class="lead__err" role="alert" hidden></p>
+</form>

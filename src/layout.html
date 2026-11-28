@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{page.title}}</title>
+  <meta name="description" content="{{page.description}}">
+  <meta name="robots" content="{{page.robots}}">
+  <link rel="canonical" href="{{site.domain}}/{{page.path}}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="{{page.title}}">
+  <meta property="og:description" content="{{page.description}}">
+  <meta property="og:url" content="{{site.domain}}/{{page.path}}">
+  <meta property="og:image" content="{{site.domain}}/assets/img/og-cover.jpg">
+  <meta name="theme-color" content="#0D1E8F">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/noto-sans-semicond-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css?v=1">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LocalBusiness","name":"ГАЗ-04","legalName":"{{site.org_short}}",
+   "url":"{{site.domain}}/","telephone":"+78129322904","email":"{{site.email}}","taxID":"{{site.inn}}",
+   "address":{"@type":"PostalAddress","addressLocality":"Санкт-Петербург","streetAddress":"ул. Лифляндская, д. 6, к. 6, лит. С, пом. 1-Н, офис 612","addressCountry":"RU"},
+   "openingHours":"Mo-Fr 10:00-19:00","areaServed":["Санкт-Петербург","Ленинградская область"]}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+<!--@header-->
+<main id="main">
+{{content}}
+</main>
+<!--@footer-->
+<!--@modals-->
+<!--@cookie-->
+<script src="/assets/js/site.js?v=1" defer></script>
+</body>
+</html>

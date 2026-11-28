@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /api/
+Disallow: /data/
+Disallow: /spasibo-za-zayavku/
+
+Sitemap: https://gaz-04.ru/sitemap.xml

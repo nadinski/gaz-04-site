@@ -1,0 +1,35 @@
+<section class="sec" id="kontakty" aria-labelledby="contacts-t">
+  <div class="wrap">
+    <p class="eyebrow">Контакты</p>
+    <h2 class="h2" id="contacts-t">Приезжайте или звоните</h2>
+    <div class="contacts">
+      <div class="contacts__info">
+        <dl class="cinfo">
+          <div><dt><!--@icon name="pin"-->Офис</dt><dd>{{site.office}}</dd></div>
+          <div><dt><!--@icon name="phone"-->Телефоны</dt><dd>
+            <a href="{{site.phone_href}}">{{site.phone}}</a><br>
+            <a href="{{site.phone2_href}}">{{site.phone2}}</a><br>
+            <a href="{{site.phone3_href}}">{{site.phone3}}</a></dd></div>
+          <div><dt><!--@icon name="mail"-->Почта</dt><dd><a href="mailto:{{site.email}}">{{site.email}}</a></dd></div>
+          <div><dt><!--@icon name="clock"-->Режим работы</dt><dd>{{site.hours}}</dd></div>
+        </dl>
+        <div class="contacts__btns">
+          <a class="btn btn--max" href="{{site.max_url}}" target="_blank" rel="noopener noreferrer" data-max><!--@icon name="max"--><span>Написать в МАКС</span></a>
+          <a class="btn btn--ghost" href="mailto:{{site.email}}"><!--@icon name="mail"--><span>Написать на почту</span></a>
+        </div>
+        <div class="req">
+          <p class="req__t">Реквизиты</p>
+          <dl>
+            <dt>Наименование</dt><dd>{{site.org_full}}</dd>
+            <dt>ИНН / КПП</dt><dd>{{site.inn}} / {{site.kpp}}</dd>
+            <dt>ОГРН</dt><dd>{{site.ogrn}}</dd>
+            <dt>Юр. адрес</dt><dd>{{site.legal_address}}</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="contacts__map">
+        <iframe data-src="https://yandex.ru/map-widget/v1/?ll=30.264376%2C59.905795&amp;mode=search&amp;oid=6988710490&amp;ol=biz&amp;z=16" title="ГАЗ-04 на Яндекс Картах" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>

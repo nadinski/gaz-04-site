@@ -1,0 +1,99 @@
+<section class="sec sec--sand" id="kalkulyator" aria-labelledby="calc-t">
+  <div class="wrap calc-wrap">
+    <div class="calc-intro">
+      <p class="eyebrow">Онлайн-калькулятор</p>
+      <h2 class="h2" id="calc-t">Ориентировочная стоимость за&nbsp;минуту</h2>
+      <p class="lead-txt">Ответьте на четыре вопроса — посчитаем предварительную стоимость газификации частного дома. Точную смету специалист подготовит после выезда.</p>
+      <ul class="ticks">
+        <li><!--@icon name="check"-->Расчёт бесплатный и ни к чему не обязывает</li>
+        <li><!--@icon name="check"-->Перезвоним и уточним детали по вашему адресу</li>
+      </ul>
+    </div>
+
+    <form class="calc" id="calc" action="/api/lead.php" method="post" novalidate>
+      <input type="hidden" name="form_id" value="calc">
+      <input type="hidden" name="form_name" value="Онлайн-калькулятор">
+      <input type="hidden" name="ts" value="">
+      <input type="hidden" name="calc_total" value="">
+      <input type="hidden" name="rayon_name" value="">
+      <div class="hp" aria-hidden="true"><label>Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="calc__head">
+        <span class="calc__count">Шаг <b data-step-num>1</b> из 5</span>
+        <div class="calc__bar"><span data-progress></span></div>
+      </div>
+
+      <fieldset class="calc__step is-active" data-step="1">
+        <legend>Где находится объект?</legend>
+        <label class="fld"><span class="fld__lbl">Район</span>
+          <select name="rayon" required>
+            <option value="">Выберите район</option>
+            <option value="150000">Санкт-Петербург</option>
+            <option value="115000">Всеволожский район</option>
+            <option value="120000">Выборгский район</option>
+            <option value="120000">Приозерский район</option>
+            <option value="125000">Светогорский район</option>
+            <option value="116000">Кировский район</option>
+            <option value="116000">Тосненский район</option>
+            <option value="125000">Волховский район</option>
+            <option value="125000">Киришский район</option>
+            <option value="116000">Гатчинский район</option>
+            <option value="120000">Ломоносовский район</option>
+            <option value="120000">Волосовский район</option>
+            <option value="120000">Сосновоборский городской округ</option>
+            <option value="120000">Кингисеппский район</option>
+            <option value="125000">Лужский район</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset class="calc__step" data-step="2">
+        <legend>Есть ли у вас проект газификации?</legend>
+        <div class="opts opts--2">
+          <label class="opt"><input type="radio" name="project" value="0" data-text="Проект есть"><span class="opt__body"><b>Да, есть</b><small>Сразу переходим к монтажу</small></span></label>
+          <label class="opt"><input type="radio" name="project" value="42000" data-text="Нет проекта"><span class="opt__body"><b>Нет</b><small>Разработаем и согласуем</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="calc__step" data-step="3">
+        <legend>Какое оборудование подключаем?</legend>
+        <div class="opts opts--2">
+          <label class="opt opt--img"><input type="checkbox" name="stove" value="6000" data-text="Плита"><span class="opt__body"><img src="/assets/img/calc-stove.webp" alt="" width="600" height="600" loading="lazy"><b>Плита</b></span></label>
+          <label class="opt opt--img"><input type="checkbox" name="boiler" value="6000" data-text="Котёл"><span class="opt__body"><img src="/assets/img/calc-boiler.webp" alt="" width="600" height="371" loading="lazy"><b>Котёл</b></span></label>
+        </div>
+        <p class="muted small">Можно выбрать оба варианта</p>
+      </fieldset>
+
+      <fieldset class="calc__step" data-step="4">
+        <legend>Какое давление в точке подключения?</legend>
+        <div class="opts opts--2">
+          <label class="opt"><input type="radio" name="davl" value="0" data-text="Низкое"><span class="opt__body"><b>Низкое</b><small>Чаще всего у частных домов</small></span></label>
+          <label class="opt"><input type="radio" name="davl" value="17000" data-text="Среднее / высокое"><span class="opt__body"><b>Среднее / высокое</b><small>Нужен регуляторный пункт</small></span></label>
+        </div>
+        <p class="muted small">Не знаете? Выберите «Низкое» — специалист уточнит.</p>
+      </fieldset>
+
+      <fieldset class="calc__step" data-step="5">
+        <legend>Ваш расчёт готов</legend>
+        <div class="calc__result">
+          <span>Предварительная стоимость</span>
+          <output data-total>—</output>
+          <small>Точную стоимость назовёт специалист после уточнения деталей</small>
+        </div>
+        <div class="lead__row">
+          <label class="fld"><span class="fld__lbl">Ваше имя</span>
+            <input type="text" name="name" autocomplete="name" maxlength="80" placeholder="Как к вам обращаться"></label>
+          <label class="fld"><span class="fld__lbl">Телефон</span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__"></label>
+        </div>
+        <!--@consent-->
+      </fieldset>
+
+      <p class="lead__err" role="alert" hidden></p>
+      <div class="calc__nav">
+        <button class="btn btn--ghost" type="button" data-prev hidden>Назад</button>
+        <button class="btn btn--primary" type="button" data-next>Далее</button>
+      </div>
+    </form>
+  </div>
+</section>
