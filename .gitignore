@@ -4,3 +4,4 @@ public/data/*.json
 __pycache__/
 .DS_Store
 Thumbs.db
+_site/

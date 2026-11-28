@@ -121,5 +121,42 @@ def main():
     print(f"Готово: {len(built)} страниц → public/")
 
 
+def build_pages_demo(base: str, dest: Path):
+    """Копия public/ для показа на GitHub Pages (адрес вида /gaz-04-site/).
+
+    Все ссылки от корня «/...» получают префикс base, страницы закрыты от
+    поисковиков (это демо, а не боевой сайт), PHP и служебное не копируются.
+    Формы на Pages не работают — там нет PHP.
+    """
+    import shutil
+
+    base = "/" + base.strip("/")
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(OUT, dest, ignore=shutil.ignore_patterns("api", "data", ".htaccess"))
+
+    attr = re.compile(r'((?:href|src|data-src|action)=")/(?!/)')
+    for f in dest.rglob("*"):
+        if f.suffix == ".html":
+            t = f.read_text(encoding="utf-8")
+            t = attr.sub(rf"\1{base}/", t)
+            t = t.replace('content="index, follow"', 'content="noindex, nofollow"')
+            f.write_text(t, encoding="utf-8")
+        elif f.suffix == ".css":
+            t = f.read_text(encoding="utf-8")
+            f.write_text(re.sub(r'url\("/(?!/)', f'url("{base}/', t), encoding="utf-8")
+        elif f.suffix == ".js":
+            t = f.read_text(encoding="utf-8")
+            t = t.replace('"/spasibo-za-zayavku/"', f'"{base}/spasibo-za-zayavku/"')
+            t = t.replace('"/assets/', f'"{base}/assets/')
+            f.write_text(t, encoding="utf-8")
+    (dest / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    (dest / ".nojekyll").write_text("", encoding="utf-8")
+    print(f"Демо для Pages: {dest} (base={base})")
+
+
 if __name__ == "__main__":
     main()
+    # python build.py --pages /gaz-04-site  → дополнительно собирает _site/ для GitHub Pages
+    if "--pages" in sys.argv:
+        build_pages_demo(sys.argv[sys.argv.index("--pages") + 1], ROOT / "_site")
