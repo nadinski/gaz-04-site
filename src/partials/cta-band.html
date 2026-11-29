@@ -1,9 +1,10 @@
-<section class="band" aria-labelledby="band-{{id}}">
+<section class="band" id="{{id}}" aria-labelledby="band-{{id}}">
   <div class="wrap band__in">
     <div class="band__txt">
       <h2 class="h2" id="band-{{id}}">{{title}}</h2>
       <p>{{sub}}</p>
       <a class="band__phone" href="{{site.phone_href}}"><!--@icon name="phone"-->{{site.phone}}</a>
+      <div class="band__logo" aria-hidden="true"><!--@logo--></div>
     </div>
     <div class="band__form">
       <!--@lead-form id="{{id}}" name="{{name}}" btn="Отправить заявку"-->

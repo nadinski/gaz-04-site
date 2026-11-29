@@ -168,7 +168,7 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
 /* ---------- Hero ---------- */
 .hero { position: relative; color: #fff; background: var(--navy-900); overflow: hidden; isolation: isolate; }
 .hero__media { position: absolute; inset: 0; z-index: -1; }
-.hero__media img { width: 100%; height: 100%; object-fit: cover; }
+.hero__media img, .hero__media video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .hero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(7,15,69,.94) 0%, rgba(7,15,69,.86) 45%, rgba(7,15,69,.55) 100%); }
 .hero__in { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 56px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
 .hero .h1 { color: #fff; margin-bottom: 18px; }
@@ -211,7 +211,7 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
 /* Почему мы */
 .why { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
 .why li { background: #fff; padding: 30px 28px; }
-.why__ic { width: 36px; height: 36px; color: var(--navy); margin-bottom: 16px; }
+.why__ic { width: 56px; height: 56px; color: var(--navy); margin-bottom: 14px; display: block; }
 .why h3 { margin-bottom: 6px; }
 .why p { margin: 0; color: var(--muted); font-size: 16px; }
 @media (max-width: 860px) { .why { grid-template-columns: 1fr 1fr; } }
@@ -288,12 +288,15 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
 
 /* Отзывы */
 .reviews { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: start; }
-.reviews__frame { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; height: 560px; background: var(--sand); }
+.reviews__frame { border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; height: 820px; background: var(--sand); }
 .reviews__frame iframe { width: 100%; height: 100%; border: 0; }
-@media (max-width: 860px) { .reviews { grid-template-columns: 1fr; gap: 28px; } .reviews__frame { height: 480px; } }
+@media (max-width: 860px) { .reviews__frame { height: 640px; } }
+.sec__head .btn { margin-top: 14px; }
 
 /* География */
-.geo { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 56px; align-items: center; }
+.geo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: stretch; }
+.geo__list { margin-bottom: 24px; }
+.geo__map { min-height: 520px; }
 .geo__list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 .geo__list li { padding: 8px 14px; background: #fff; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; }
 .geo__call { background: var(--navy); color: #fff; border-radius: var(--r-lg); padding: 34px; }
@@ -302,7 +305,7 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
 .geo__phone { display: block; font-family: var(--font-head); font-weight: 800; font-size: 32px; line-height: 1.1; color: inherit; text-decoration: none; margin-bottom: 8px; white-space: nowrap; }
 .geo__call .geo__phone { color: #fff; }
 .faq__side .geo__phone { color: var(--navy); }
-@media (max-width: 860px) { .geo { grid-template-columns: 1fr; gap: 28px; } .geo__call { padding: 26px; } }
+@media (max-width: 860px) { .geo { grid-template-columns: 1fr; gap: 28px; } .geo__call { padding: 26px; } .geo__map { min-height: 400px; } }
 
 /* Партнёры */
 .partners { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
@@ -466,3 +469,81 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
 .cookie__btns { display: flex; gap: 10px; flex: none; }
 .cookie__btns .btn { min-width: 150px; }
 @media (max-width: 760px) { .cookie { flex-direction: column; align-items: stretch; gap: 14px; padding: 18px; } .cookie__btns .btn { flex: 1; min-width: 0; } }
+
+/* ---------- Правки 29.11 ---------- */
+
+/* Логотип: пламя отделено от нолика просветом цвета фона (как в исходном SVG) */
+.logo__flame { stroke: var(--logo-cut, #fff); stroke-width: 12; paint-order: stroke; stroke-linejoin: round; }
+.ftr__logo { --logo-cut: var(--navy-900); }
+.band__logo { --logo-cut: var(--navy); }
+
+/* Полоса с формой: логотип под текстом, хорошо видно */
+.band::before { display: none; }
+.band__logo { color: #fff; margin-top: 36px; opacity: .9; }
+.band__logo .logo { width: min(320px, 70%); }
+
+/* Блок консультации с панорамой Петербурга */
+.consult { position: relative; isolation: isolate; color: #fff; padding: 88px 0; overflow: hidden; background: var(--navy-900); }
+.consult__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.consult::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(7,15,69,.92) 0%, rgba(7,15,69,.72) 55%, rgba(7,15,69,.35) 100%); }
+.consult__in { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.consult .h2 { color: #fff; margin-bottom: 8px; }
+.consult p { font-size: 20px; margin: 0; color: rgba(255,255,255,.88); }
+.consult__btns { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.consult__phone { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 22px; text-decoration: none; }
+.consult__phone .ic { color: var(--yellow); }
+@media (max-width: 860px) { .consult { padding: 56px 0; } .consult__in { flex-direction: column; align-items: flex-start; } }
+
+/* Кликабельные карточки (что предлагаем, этапы) */
+[data-modal].offer__item, [data-modal].stage { cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s; }
+[data-modal].offer__item:hover, [data-modal].stage:hover { border-color: var(--navy); box-shadow: var(--shadow); transform: translateY(-2px); }
+.offer__item { display: flex; flex-direction: column; }
+.offer__item p { margin-bottom: 18px; }
+.offer__go { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: var(--navy); font-weight: 600; font-size: 15px; cursor: pointer; }
+.offer__go .ic { width: 18px; height: 18px; transition: transform .15s; }
+[data-modal]:hover .offer__go .ic { transform: translateX(4px); }
+.stage__body { display: flex; flex-direction: column; flex: 1; }
+.stage .offer__go { margin-top: 18px; }
+
+/* Другие услуги — две карточки */
+.svc--2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 960px) { .svc--2 { grid-template-columns: 1fr; } }
+
+/* Калькулятор: манометры */
+.opt--gauge img { max-width: 170px; aspect-ratio: 457 / 288; }
+
+/* Карусель проектов */
+.car { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 14px) / 4); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; padding-bottom: 4px; }
+.car::-webkit-scrollbar { display: none; }
+.car > a { scroll-snap-align: start; display: block; border-radius: var(--r-sm); overflow: hidden; aspect-ratio: 3 / 4; background: #1a2260; }
+.car img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.car > a:hover img { transform: scale(1.04); }
+.car:focus-visible { outline-offset: 6px; }
+.car__ctrl { display: flex; gap: 10px; justify-self: end; }
+.car__btn { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.4); background: transparent; color: #fff; display: grid; place-items: center; cursor: pointer; transition: .15s; }
+.car__btn:hover:not([disabled]) { background: #fff; color: var(--navy); border-color: #fff; }
+.car__btn[disabled] { opacity: .35; cursor: default; }
+@media (max-width: 960px) { .car { grid-auto-columns: calc((100% - 2 * 14px) / 2.6); } }
+@media (max-width: 560px) { .car { grid-auto-columns: 72%; } .car__ctrl { display: none; } }
+
+/* Виджеты Яндекса: до согласия — заглушка с кнопкой */
+[data-embed] { position: relative; }
+[data-embed] iframe { width: 100%; height: 100%; min-height: inherit; border: 0; display: block; }
+[data-embed].is-loaded .embed-stub { display: none; }
+[data-embed]:not(.is-loaded) iframe { display: none; }
+.embed-stub { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; text-align: center; background: var(--sand) url("/assets/img/logo-bg.svg") center / 60% no-repeat; }
+.embed-stub p { max-width: 36ch; margin: 0; font-size: 15px; color: var(--muted); background: rgba(246,244,239,.9); padding: 6px 10px; border-radius: 8px; }
+.geo__map { border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); }
+
+/* Отзывы: виджет Яндекса фиксированной ширины — справа, высоты хватает на 3 отзыва */
+.reviews { grid-template-columns: minmax(0, 1fr) 580px; }
+.reviews__side { position: sticky; top: calc(var(--hdr) + 24px); }
+.reviews__frame { height: 900px; }
+.embed-stub { background-size: 38%; }
+@media (max-width: 960px) { .reviews { grid-template-columns: 1fr; } .reviews__side { position: static; } .reviews__frame { height: 760px; } }
+
+/* Консультация: панорама выше, памятник виден в центре */
+.consult { min-height: clamp(340px, 32vw, 480px); display: grid; align-items: center; }
+.consult__bg { object-position: 50% 35%; }
+.consult::after { background: linear-gradient(90deg, rgba(7,15,69,.92) 0%, rgba(7,15,69,.6) 32%, rgba(7,15,69,.12) 55%, rgba(7,15,69,.12) 68%, rgba(7,15,69,.75) 100%); }
+@media (max-width: 860px) { .consult::after { background: rgba(7,15,69,.62); } }

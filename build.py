@@ -70,6 +70,12 @@ def render(text: str, ctx: dict, depth: int = 0) -> str:
         part = (SRC / "partials" / f"{name}.html").read_text(encoding="utf-8")
         return render(part, {**ctx, **args}, depth + 1)
 
+    # {{x}} внутри самих <!--@...--> подставляем сразу (если значение известно):
+    # так можно писать <!--@svc-{{a}}--> — какая карточка, решает страница
+    def pre(m):
+        return VAR.sub(lambda v: str(ctx[v.group(1)]) if v.group(1) in ctx else v.group(0), m.group(0))
+
+    text = re.sub(r"<!--@.*?-->", pre, text)
     text = INCLUDE.sub(inc, text)
 
     def var(m):

@@ -2,18 +2,22 @@
   <div class="wrap geo">
     <div>
       <p class="eyebrow">География</p>
-      <h2 class="h2" id="geo-t">Работаем по всему Петербургу и Ленобласти</h2>
-      <p class="lead-txt">Подводим газ в том числе в отдалённые районы и населённые пункты.</p>
+      <h2 class="h2" id="geo-t">География наших объектов</h2>
+      <p class="lead-txt">Обеспечиваем газоснабжение по всему Санкт-Петербургу и Ленинградской области, включая отдалённые районы и населённые пункты.</p>
       <ul class="geo__list">
         <li>Санкт-Петербург</li><li>Всеволожский район</li><li>Выборгский район</li><li>Приозерский район</li>
         <li>Гатчинский район</li><li>Кингисеппский район</li><li>Лужский район</li><li>Тихвинский район</li>
         <li>Тосненский район</li><li>и другие</li>
       </ul>
+      <div class="geo__call">
+        <p>Звоните — уточним детали для вашего адреса</p>
+        <a class="geo__phone" href="{{site.phone_href}}">{{site.phone}}</a>
+        <span class="muted">{{site.hours}}</span>
+      </div>
     </div>
-    <div class="geo__call">
-      <p>Звоните — уточним детали для вашего адреса</p>
-      <a class="geo__phone" href="{{site.phone_href}}">{{site.phone}}</a>
-      <span class="muted">{{site.hours}}</span>
+    <div class="geo__map" data-embed>
+      <iframe data-src="https://yandex.ru/map-widget/v1/?um=constructor%3A20b63502963e5ce8651dee8d2df2ed36f8ec703c12a8c0ffb9c430e6505fbfcb&amp;source=constructor" title="Карта объектов ГАЗ-04"></iframe>
+      <!--@embed-stub what="карту объектов"-->
     </div>
   </div>
 </section>

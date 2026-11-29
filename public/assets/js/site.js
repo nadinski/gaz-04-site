@@ -25,11 +25,13 @@
   function openModal(id) {
     var d = document.getElementById(id);
     if (!d) return null;
+    if (d.open) return d;
     if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
     return d;
   }
   $$("[data-modal]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
+    btn.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return; // ссылки внутри карточки работают как ссылки
       var d = openModal("modal-" + btn.getAttribute("data-modal"));
       var name = btn.getAttribute("data-form-name");
       if (d && name) { var f = $("input[name=form_name]", d); if (f) f.value = name; }
@@ -54,15 +56,52 @@
     });
   });
 
-  /* ---------- Ленивые iframe (карта, отзывы) ---------- */
-  var frames = $$("iframe[data-src]");
-  function loadFrame(f) { if (f.dataset.src) { f.src = f.dataset.src; f.removeAttribute("data-src"); } }
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) { if (en.isIntersecting) { loadFrame(en.target); io.unobserve(en.target); } });
-    }, { rootMargin: "300px" });
-    frames.forEach(function (f) { io.observe(f); });
-  } else frames.forEach(loadFrame);
+  /* ---------- Видео на первом экране ---------- */
+  var bgv = $("[data-bg-video]");
+  if (bgv && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { bgv.autoplay = false; bgv.pause(); }
+
+  /* ---------- Карусель проектов ---------- */
+  $$("[data-carousel]").forEach(function (car) {
+    var sec = car.closest("section");
+    var prevB = $("[data-car-prev]", sec), nextB = $("[data-car-next]", sec);
+    function step() { var a = car.firstElementChild; return a ? a.getBoundingClientRect().width + 14 : car.clientWidth; }
+    function upd() {
+      if (!prevB) return;
+      prevB.disabled = car.scrollLeft < 4;
+      nextB.disabled = car.scrollLeft + car.clientWidth >= car.scrollWidth - 4;
+    }
+    if (prevB) prevB.addEventListener("click", function () { car.scrollBy({ left: -step(), behavior: "smooth" }); });
+    if (nextB) nextB.addEventListener("click", function () { car.scrollBy({ left: step(), behavior: "smooth" }); });
+    car.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); car.scrollBy({ left: step(), behavior: "smooth" }); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); car.scrollBy({ left: -step(), behavior: "smooth" }); }
+    });
+    car.addEventListener("scroll", upd, { passive: true });
+    window.addEventListener("resize", upd);
+    upd();
+  });
+
+  /* ---------- Виджеты Яндекса (карты, отзывы) ----------
+     Ставят cookie Яндекса, поэтому грузятся автоматически только после «Принять».
+     Без согласия — заглушка с кнопкой «Показать» (загрузка по клику, ТЗ п. 4.2.4). */
+  var embeds = $$("[data-embed]");
+  function loadEmbed(box) {
+    var f = $("iframe[data-src]", box);
+    if (f) { f.src = f.dataset.src; delete f.dataset.src; }
+    box.classList.add("is-loaded");
+  }
+  embeds.forEach(function (box) {
+    var b = $("[data-embed-load]", box);
+    if (b) b.addEventListener("click", function () { loadEmbed(box); });
+  });
+  var embedIO = null;
+  function autoLoadEmbeds() {
+    if (!("IntersectionObserver" in window)) { embeds.forEach(loadEmbed); return; }
+    embedIO = embedIO || new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { loadEmbed(en.target); embedIO.unobserve(en.target); } });
+    }, { rootMargin: "400px" });
+    embeds.forEach(function (box) { embedIO.observe(box); });
+  }
 
   /* ---------- Лайтбокс галереи ---------- */
   $$("[data-lightbox]").forEach(function (a) {
@@ -247,7 +286,7 @@
   function goal(name) { try { if (metrikaLoaded && window.ym) window.ym(Number(window.GZ.metrika), "reachGoal", name); } catch (e) {} }
 
   var choice = readChoice();
-  if (choice === "all") loadMetrika();
+  if (choice === "all") { loadMetrika(); autoLoadEmbeds(); }
   else if (!choice && banner) banner.hidden = false;
 
   $$("[data-cookie]").forEach(function (b) {
@@ -255,7 +294,7 @@
       var v = b.getAttribute("data-cookie");
       saveChoice(v);
       banner.hidden = true;
-      if (v === "all") loadMetrika();
+      if (v === "all") { loadMetrika(); autoLoadEmbeds(); }
       else if (metrikaLoaded) location.reload(); // отозвали согласие — перезагрузка без Метрики
     });
   });
