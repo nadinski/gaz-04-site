@@ -472,10 +472,6 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
 
 /* ---------- Правки 29.11 ---------- */
 
-/* Логотип: пламя отделено от нолика просветом цвета фона (как в исходном SVG) */
-.logo__flame { stroke: var(--logo-cut, #fff); stroke-width: 12; paint-order: stroke; stroke-linejoin: round; }
-.ftr__logo { --logo-cut: var(--navy-900); }
-.band__logo { --logo-cut: var(--navy); }
 
 /* Полоса с формой: логотип под текстом, хорошо видно */
 .band::before { display: none; }
@@ -547,3 +543,41 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
 .consult__bg { object-position: 50% 35%; }
 .consult::after { background: linear-gradient(90deg, rgba(7,15,69,.92) 0%, rgba(7,15,69,.6) 32%, rgba(7,15,69,.12) 55%, rgba(7,15,69,.12) 68%, rgba(7,15,69,.75) 100%); }
 @media (max-width: 860px) { .consult::after { background: rgba(7,15,69,.62); } }
+
+/* ---------- Правки 30.11 ---------- */
+
+/* Консультация: панорама целиком (голова Петра не режется), параллакс, текст справа на небе.
+   У картинки сверху досинтезировано небо (20% высоты) — это запас хода для параллакса. */
+.consult { min-height: 0; aspect-ratio: 3.19; padding: 0; display: grid; align-items: center; }
+.consult__bg { inset: auto 0 0 0; height: auto; object-fit: initial; transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+.consult::after { background: linear-gradient(270deg, rgba(7,15,69,.86) 0%, rgba(7,15,69,.55) 30%, rgba(7,15,69,0) 52%); }
+.consult__in { justify-content: flex-end; }
+.consult__box { max-width: 440px; }
+.consult__box .h2 { font-size: clamp(26px, 2.6vw, 36px); }
+.consult__btns { margin-top: 22px; }
+@media (max-width: 960px) {
+  .consult { aspect-ratio: auto; min-height: 420px; padding: 48px 0; align-items: end; }
+  .consult__bg { inset: 0; height: 100%; object-fit: cover; object-position: 30% 100%; transform: none; }
+  .consult::after { background: linear-gradient(0deg, rgba(7,15,69,.92) 0%, rgba(7,15,69,.7) 40%, rgba(7,15,69,.05) 75%); }
+  .consult__in { justify-content: flex-start; }
+}
+
+/* Проекты: снова сетка; просмотрщик с листанием */
+.lb { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; gap: 12px; padding: 56px 16px; }
+.lb__fig { grid-column: 2; margin: 0; display: grid; justify-items: center; gap: 12px; min-width: 0; }
+.lb__fig img { max-height: calc(100vh - 150px); max-width: 100%; width: auto; border-radius: 10px; }
+.lb__cap { color: rgba(255,255,255,.8); font-size: 15px; text-align: center; }
+.lb button { position: static; }
+.lb__nav { width: 56px; height: 56px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.lb__nav:hover { background: rgba(255,255,255,.26); }
+.lb__prev { grid-column: 1; grid-row: 1; }
+.lb__next { grid-column: 3; grid-row: 1; }
+.lb .lb__x { position: absolute; top: 14px; right: 14px; }
+.lb__count { position: absolute; top: 24px; left: 24px; color: rgba(255,255,255,.75); font-size: 15px; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .lb { grid-template-columns: 1fr; padding: 64px 10px 90px; }
+  .lb__fig { grid-column: 1; }
+  .lb__prev, .lb__next { position: absolute !important; bottom: 20px; grid-row: auto; }
+  .lb__prev { left: calc(50% - 68px); }
+  .lb__next { left: calc(50% + 12px); }
+}

@@ -60,6 +60,30 @@
   var bgv = $("[data-bg-video]");
   if (bgv && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { bgv.autoplay = false; bgv.pause(); }
 
+  /* ---------- Параллакс панорамы (блок консультации) ---------- */
+  var pxs = $$("[data-parallax]");
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (pxs.length && !reduceMotion) {
+    var ticking = false;
+    var parallax = function () {
+      ticking = false;
+      var vh = window.innerHeight;
+      pxs.forEach(function (sec) {
+        var img = $(".consult__bg", sec);
+        if (!img || window.innerWidth <= 960) { sec.style.setProperty("--py", "0px"); return; }
+        var r = sec.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var extra = img.offsetHeight - sec.offsetHeight;                     // запас неба сверху
+        var prog = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));  // 0 — блок внизу экрана, 1 — ушёл вверх
+        sec.style.setProperty("--py", Math.round((1 - prog) * Math.max(0, extra)) + "px");
+      });
+    };
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
+    window.addEventListener("resize", parallax);
+    window.addEventListener("load", parallax);
+    parallax();
+  }
+
   /* ---------- Карусель проектов ---------- */
   $$("[data-carousel]").forEach(function (car) {
     var sec = car.closest("section");
@@ -103,23 +127,67 @@
     embeds.forEach(function (box) { embedIO.observe(box); });
   }
 
-  /* ---------- Лайтбокс галереи ---------- */
-  $$("[data-lightbox]").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      e.preventDefault();
+  /* ---------- Лайтбокс галереи: крупное фото + листание ---------- */
+  $$(".gallery").forEach(function (gal) {
+    var links = $$("[data-lightbox]", gal);
+    links.forEach(function (a, idx) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        openBox(idx);
+      });
+    });
+    function openBox(start) {
+      var i = start;
       var box = document.createElement("div");
       box.className = "lb";
       box.setAttribute("role", "dialog");
       box.setAttribute("aria-modal", "true");
-      box.innerHTML = '<img alt=""><button type="button" aria-label="Закрыть"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg></button>';
-      var img = $("img", box); img.src = a.href; img.alt = ($("img", a) || {}).alt || "";
-      function close() { box.remove(); document.removeEventListener("keydown", esc); a.focus(); }
-      function esc(ev) { if (ev.key === "Escape") close(); }
-      box.addEventListener("click", function (ev) { if (ev.target !== img) close(); });
-      document.addEventListener("keydown", esc);
+      box.setAttribute("aria-label", "Фото объектов");
+      box.innerHTML =
+        '<figure class="lb__fig"><img alt=""><figcaption class="lb__cap"></figcaption></figure>' +
+        '<button class="lb__nav lb__prev" type="button" aria-label="Предыдущее фото"><svg class="ic" aria-hidden="true" style="transform:scaleX(-1)"><use href="/assets/img/icons.svg#arrow"/></svg></button>' +
+        '<button class="lb__nav lb__next" type="button" aria-label="Следующее фото"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#arrow"/></svg></button>' +
+        '<span class="lb__count" aria-live="polite"></span>' +
+        '<button class="lb__x" type="button" aria-label="Закрыть"><svg class="ic" aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg></button>';
+      var img = $("img", box), cap = $(".lb__cap", box), cnt = $(".lb__count", box);
+      function show(n) {
+        i = (n + links.length) % links.length;
+        var a = links[i], th = $("img", a);
+        img.src = a.getAttribute("href");
+        img.alt = th ? th.alt : "";
+        cap.textContent = img.alt;
+        cnt.textContent = (i + 1) + " / " + links.length;
+      }
+      function close() {
+        box.remove();
+        document.removeEventListener("keydown", keys);
+        document.documentElement.style.overflow = "";
+        links[i].focus();
+      }
+      function keys(ev) {
+        if (ev.key === "Escape") close();
+        else if (ev.key === "ArrowRight") show(i + 1);
+        else if (ev.key === "ArrowLeft") show(i - 1);
+      }
+      $(".lb__prev", box).addEventListener("click", function (ev) { ev.stopPropagation(); show(i - 1); });
+      $(".lb__next", box).addEventListener("click", function (ev) { ev.stopPropagation(); show(i + 1); });
+      $(".lb__x", box).addEventListener("click", close);
+      box.addEventListener("click", function (ev) { if (ev.target === box || ev.target.classList.contains("lb__fig")) close(); });
+      // свайп на телефоне
+      var x0 = null;
+      box.addEventListener("touchstart", function (ev) { x0 = ev.touches[0].clientX; }, { passive: true });
+      box.addEventListener("touchend", function (ev) {
+        if (x0 === null) return;
+        var dx = ev.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) show(dx < 0 ? i + 1 : i - 1);
+        x0 = null;
+      });
+      document.addEventListener("keydown", keys);
+      document.documentElement.style.overflow = "hidden";
       document.body.appendChild(box);
-      $("button", box).focus();
-    });
+      show(i);
+      $(".lb__next", box).focus();
+    }
   });
 
   /* ---------- Маска телефона ---------- */
