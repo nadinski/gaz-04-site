@@ -8,8 +8,8 @@ AddDefaultCharset utf-8
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # HTTPS и без www
-  RewriteCond %{HTTPS} off [OR]
+  # Без www. Переход http→https делает nginx REG.RU сам; проверять %{HTTPS} здесь
+  # НЕЛЬЗЯ — nginx отдаёт запрос Apache по http, и получается бесконечный редирект.
   RewriteCond %{HTTP_HOST} ^www\. [NC]
   RewriteRule ^ https://gaz-04.ru%{REQUEST_URI} [L,R=301]
 
