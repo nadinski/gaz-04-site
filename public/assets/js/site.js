@@ -127,6 +127,18 @@
     embeds.forEach(function (box) { embedIO.observe(box); });
   }
 
+  /* ---------- Проекты: «Показать ещё» по 8 фото ---------- */
+  $$("[data-more]").forEach(function (btn) {
+    var gal = $(".gallery", btn.closest("section"));
+    btn.addEventListener("click", function () {
+      var rest = $$("a[hidden]", gal);
+      rest.slice(0, 8).forEach(function (a) { a.hidden = false; });
+      if (rest.length <= 8) btn.closest(".gallery__more").hidden = true;
+      var first = rest[0];
+      if (first) first.focus();
+    });
+  });
+
   /* ---------- Лайтбокс галереи: крупное фото + листание ---------- */
   $$(".gallery").forEach(function (gal) {
     var links = $$("[data-lightbox]", gal);
