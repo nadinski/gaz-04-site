@@ -639,3 +639,27 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
   .hero--home .hero__media::after { background: linear-gradient(180deg, rgba(7,15,69,.42) 0%, rgba(7,15,69,.38) 45%, rgba(7,15,69,.6) 78%, rgba(7,15,69,1) 100%); }
   .hero--home .hero__txt { text-shadow: 0 1px 14px rgba(7,15,69,.75); }
 }
+
+/* ---------- Правки 30.11 (4) ---------- */
+/* Мобильная шапка: кнопка телефона синяя, как МАКС */
+@media (max-width: 1020px) {
+  .hdr__phone { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .hdr__phone .ic { color: #fff; }
+}
+
+/* Плашки «Газпром / Администрация» — не карточки-кнопки, а подписи с логотипами */
+.trust { gap: 28px; }
+.trust__item { background: none; padding: 0; color: rgba(255,255,255,.88); max-width: 250px; font-weight: 500; }
+.trust__item img { height: 44px; width: auto; background: #fff; border-radius: 8px; padding: 5px 7px; flex: none; }
+@media (max-width: 960px) {
+  .trust { flex-direction: row; gap: 16px; }
+  .trust__item { flex: 1 1 0; font-size: 13px; gap: 10px; }
+  .trust__item img { height: 38px; }
+}
+
+/* Слоган без полоски, крупнее и жирнее */
+.hero .eyebrow--on-dark::before { display: none; }
+.hero .eyebrow--on-dark { font-size: clamp(20px, 2vw, 28px); font-weight: 800; font-family: var(--font-head); letter-spacing: .06em; }
+@media (max-width: 960px) { .hero .eyebrow--on-dark { font-size: 21px; letter-spacing: .05em; } }
+
+.hero__btns .btn--max .ic { width: 20px; height: 20px; }
