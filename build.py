@@ -30,6 +30,8 @@ SITE = {
     "phone2_href": "tel:+79643765000",
     "phone3": "+7 (905) 897-05-90",
     "phone3_href": "tel:+79058970590",
+    "phone4": "+7 (921) 429-71-00",
+    "phone4_href": "tel:+79214297100",
     "max_phone": "+7 (921) 429-71-00",
     "max_url": "https://max.ru/u/f9LHodD0cOL-ADdIPEgkfb0RyJCICH8PiuDy9yi5JdsjqxK_ejoIT7-MQuQ",
     "email": "info@gaz-04.ru",
