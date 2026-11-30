@@ -177,22 +177,108 @@ $body = "Новая заявка с сайта\n\n"
     . ($calc !== '' ? "\nКалькулятор:\n$calc" : '')
     . "\nСогласие на обработку ПДн: дано (редакция {$cfg['consent_version']})\n";
 
-$headers = [
-    'From: ' . $cfg['mail_from'],
-    'Reply-To: ' . $cfg['mail_from'],
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: 8bit',
-];
-$sent = @mail(
-    implode(',', $cfg['mail_to']),
-    '=?UTF-8?B?' . base64_encode($subject) . '?=',
-    $body,
-    implode("\r\n", $headers)
-);
-if (!$sent) {
-    // Заявка уже сохранена в leads.csv — клиенту показываем успех, админу — запись в лог
-    error_log('gaz04 lead: mail() failed, lead saved to leads.csv');
+$smtp = $cfg['smtp'] ?? [];
+if (!empty($smtp['user']) && !empty($smtp['pass'])) {
+    // Почта домена на mail.ru (SPF пускает только серверы mail.ru) — шлём через их SMTP
+    $err = smtpSend($smtp, $cfg['mail_to'], $subject, $body);
+    $sent = $err === '';
+    if (!$sent) {
+        error_log('gaz04 lead: SMTP failed: ' . $err);
+    }
+} else {
+    $headers = [
+        'From: ' . $cfg['mail_from'],
+        'Reply-To: ' . $cfg['mail_from'],
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: 8bit',
+    ];
+    $sent = @mail(
+        implode(',', $cfg['mail_to']),
+        '=?UTF-8?B?' . base64_encode($subject) . '?=',
+        $body,
+        implode("\r\n", $headers)
+    );
+    if (!$sent) {
+        error_log('gaz04 lead: mail() failed');
+    }
 }
+// Заявка уже сохранена в leads.csv — даже если письмо не ушло, клиенту показываем успех
+appendCsv($dataDir . '/mail.log.csv', ['datetime', 'form_id', 'sent', 'error'],
+    [$stamp, $formId, $sent ? 'yes' : 'no', $sent ? '' : ($err ?? 'mail() failed')]);
 
 reply(200, ['ok' => true]);
+
+/**
+ * Минимальный SMTP-клиент (SSL, AUTH LOGIN) без сторонних библиотек.
+ * Возвращает '' при успехе или текст ошибки.
+ */
+function smtpSend(array $s, array $to, string $subject, string $body): string
+{
+    $host = $s['host'] ?? 'smtp.mail.ru';
+    $port = (int)($s['port'] ?? 465);
+    $ctx = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
+    $fp = @stream_socket_client("ssl://$host:$port", $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $ctx);
+    if (!$fp) {
+        return "connect $host:$port: $errstr ($errno)";
+    }
+    stream_set_timeout($fp, 15);
+    $read = function () use ($fp): string {
+        $data = '';
+        while (($line = fgets($fp, 515)) !== false) {
+            $data .= $line;
+            if (isset($line[3]) && $line[3] === ' ') {
+                break;
+            }
+        }
+        return $data;
+    };
+    $cmd = function (string $c, array $ok) use ($fp, $read): string {
+        if ($c !== '') {
+            fwrite($fp, $c . "\r\n");
+        }
+        $r = $read();
+        $code = (int)substr($r, 0, 3);
+        return in_array($code, $ok, true) ? '' : trim(($c !== '' ? explode(' ', $c)[0] . ': ' : '') . $r);
+    };
+    $from = $s['user'];
+    $steps = [
+        ['', [220]],
+        ['EHLO gaz-04.ru', [250]],
+        ['AUTH LOGIN', [334]],
+        [base64_encode($from), [334]],
+        [base64_encode($s['pass']), [235]],
+        ["MAIL FROM:<$from>", [250]],
+    ];
+    foreach ($to as $rcpt) {
+        $steps[] = ['RCPT TO:<' . $rcpt . '>', [250, 251]];
+    }
+    $steps[] = ['DATA', [354]];
+    foreach ($steps as [$c, $ok]) {
+        if (($e = $cmd($c, $ok)) !== '') {
+            fclose($fp);
+            return $c === base64_encode($s['pass']) ? 'AUTH: неверный логин или пароль приложения' : $e;
+        }
+    }
+    $name = $s['from_name'] ?? 'Сайт ГАЗ-04';
+    $msg = implode("\r\n", [
+        'From: =?UTF-8?B?' . base64_encode($name) . "?= <$from>",
+        'To: ' . implode(', ', $to),
+        'Subject: =?UTF-8?B?' . base64_encode($subject) . '?=',
+        'Date: ' . date('r'),
+        'Message-ID: <' . bin2hex(random_bytes(8)) . '@gaz-04.ru>',
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: base64',
+        '',
+        rtrim(chunk_split(base64_encode($body), 76, "\r\n")),
+    ]);
+    fwrite($fp, $msg . "\r\n.\r\n");
+    if (($e = $cmd('', [250])) !== '') {
+        fclose($fp);
+        return 'DATA: ' . $e;
+    }
+    $cmd('QUIT', [221]);
+    fclose($fp);
+    return '';
+}
