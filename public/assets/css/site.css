@@ -605,3 +605,26 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
    На ≤1020px верхняя строка скрыта. Используется для sticky-колонок и якорей. */
 :root { --hdr-top: 37px; --hdr-full: calc(var(--hdr) + var(--hdr-top)); }
 @media (max-width: 1020px) { :root { --hdr-top: 1px; } }
+
+/* ---------- Правки 30.11 (3) ---------- */
+/* Заглушка виджетов Яндекса: аккуратный знак вместо обрезанного фона */
+.embed-stub { background: var(--sand); }
+.embed-stub__logo { width: 96px; height: auto; opacity: .18; }
+
+/* Почта на первом экране — заметно, жёлтым */
+.hero__mail { display: inline-flex; align-items: center; gap: 8px; margin: -24px 0 28px; color: var(--yellow); font-weight: 700; font-size: 18px; text-decoration: none; }
+.hero__mail:hover { color: #fff; }
+.hero__mail .ic { width: 20px; height: 20px; }
+
+@media (max-width: 960px) {
+  /* Кнопки первого экрана и плашки партнёров — одной ширины */
+  .hero__btns { flex-direction: column; align-items: stretch; margin-bottom: 28px; }
+  .hero__btns .btn { width: 100%; }
+  .trust { flex-direction: column; }
+  .trust__item { max-width: none; }
+  .hero__mail { margin: -12px 0 24px; }
+  /* Слоган крупнее */
+  .hero .eyebrow--on-dark { font-size: 18px; letter-spacing: .08em; }
+  /* Видео: наложение прозрачнее, как на компьютере */
+  .hero--home .hero__media::after { background: linear-gradient(180deg, rgba(7,15,69,.55) 0%, rgba(7,15,69,.62) 50%, rgba(7,15,69,.8) 100%); }
+}
