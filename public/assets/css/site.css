@@ -628,3 +628,6 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
   /* Видео: наложение прозрачнее, как на компьютере */
   .hero--home .hero__media::after { background: linear-gradient(180deg, rgba(7,15,69,.55) 0%, rgba(7,15,69,.62) 50%, rgba(7,15,69,.8) 100%); }
 }
+
+/* Мобильная шапка: телефон, МАКС и бургер прижаты к правому краю */
+@media (max-width: 1020px) { .hdr__cta { margin-left: auto; gap: 8px; } }
