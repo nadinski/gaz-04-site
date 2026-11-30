@@ -631,3 +631,11 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
 
 /* Мобильная шапка: телефон, МАКС и бургер прижаты к правому краю */
 @media (max-width: 1020px) { .hdr__cta { margin-left: auto; gap: 8px; } }
+
+/* Мобильная: видео только под верхней частью первого экрана, конфорка в кадре, наложение светлее */
+@media (max-width: 960px) {
+  .hero--home .hero__media { bottom: auto; height: 760px; }
+  .hero--home .hero__media video { object-position: 20% 55%; }
+  .hero--home .hero__media::after { background: linear-gradient(180deg, rgba(7,15,69,.42) 0%, rgba(7,15,69,.38) 45%, rgba(7,15,69,.6) 78%, rgba(7,15,69,1) 100%); }
+  .hero--home .hero__txt { text-shadow: 0 1px 14px rgba(7,15,69,.75); }
+}
