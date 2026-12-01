@@ -693,3 +693,21 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
 /* Рейтинг как на старом сайте: слово «Яндекс» с красной «Я» + звёзды */
 .ya-word { font: 500 16px/1 Arial, "Helvetica Neue", sans-serif; color: #fff; letter-spacing: -.01em; }
 .ya-word b { color: #FC3F1D; font-weight: 500; }
+
+/* ---------- Правки 01.12 (2) ---------- */
+/* Рейтинг Яндекс Карт — белая плашка (вариант 3) */
+.hdr__top .hdr__rating { background: #fff; color: var(--ink); border-radius: 7px; padding: 2px 10px 2px 3px; gap: 7px; font-weight: 400; }
+.hdr__top .hdr__rating:hover { color: var(--ink); background: var(--navy-50); }
+.ya-pin { width: 22px; height: 22px; border-radius: 50%; background: #FC3F1D; color: #fff; display: inline-grid; place-items: center; flex: none; }
+.ya-pin .ic { width: 14px; height: 14px; }
+.ya-score { font-size: 15px; font-weight: 700; color: var(--ink); }
+.hdr__top .hdr__rating .stars { margin: 0; }
+.hdr__top .hdr__rating .stars .ic { width: 14px; height: 14px; }
+.ya-src { font-size: 12px; color: var(--muted); }
+
+/* Плашки «Газпром / Администрация»: на компьютере — снова белые карточки, на телефоне — подписи */
+@media (min-width: 961px) {
+  .trust { gap: 14px; }
+  .trust__item { background: rgba(255,255,255,.95); color: var(--ink); padding: 10px 16px 10px 10px; border-radius: 12px; max-width: 270px; }
+  .trust__item img { background: none; padding: 0; border-radius: 0; height: 38px; }
+}
