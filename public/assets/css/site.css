@@ -689,3 +689,7 @@ h3 { font-size: 19px; line-height: 1.3; font-weight: 600; }
   .hero__btns .only-desk { display: none; }
   .hero__btns .only-mob { display: inline; font-weight: 700; letter-spacing: .01em; }
 }
+
+/* Рейтинг как на старом сайте: слово «Яндекс» с красной «Я» + звёзды */
+.ya-word { font: 500 16px/1 Arial, "Helvetica Neue", sans-serif; color: #fff; letter-spacing: -.01em; }
+.ya-word b { color: #FC3F1D; font-weight: 500; }
